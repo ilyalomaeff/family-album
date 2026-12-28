@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артефакты · Ломаевы и Есаяны</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f6ef;
+  --white: #fffdf7;
+  --ink: #262921;
+  --muted: #585e50;
+  --green: #345a40;
+  --line: #c8caba;
+  --copper: #945822;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.53 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+a { color: var(--green); text-underline-offset: .16em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #a66829; outline-offset: 3px; }
+header { border-bottom: 1px solid var(--line); }
+nav, main { max-width: 1180px; margin: auto; padding-inline: clamp(16px, 5vw, 68px); }
+nav { display: flex; flex-wrap: wrap; column-gap: 1.4rem; row-gap: .3rem; padding-block: .9rem; }
+nav a { font-size: .92rem; }
+nav [aria-current] { color: var(--ink); font-weight: 650; text-decoration: none; }
+main { padding-bottom: 3.5rem; }
+.intro { padding-block: clamp(2.4rem, 8vw, 5.2rem) 2rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.05; }
+h1 { margin: 0; font-size: clamp(3rem, 9.5vw, 6.3rem); letter-spacing: -.05em; }
+.intro p { margin: .95rem 0 1.3rem; max-width: 51ch; color: var(--muted); font-size: 1.05rem; }
+.sections { display: flex; flex-wrap: wrap; gap: .45rem .6rem; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1rem; align-items: baseline; margin-bottom: 1rem; }
+.section-head h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.85rem); }
+.section-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+.collection { border-top: 1px solid var(--line); padding-block: 1.6rem 2.7rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; scroll-margin-top: 1rem; }
+.card:target { outline: 2px solid var(--green); outline-offset: 3px; }
+.thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 1.65; overflow: hidden; background: #e7e2d5; border-radius: .7rem .7rem 0 0; border-bottom: 1px solid var(--line); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photos .thumb { aspect-ratio: 1.5; background: #e1dcce; }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 1rem; gap: .5rem; }
+.card-body p, .card-body h3 { margin: 0; }
+.date { font: .85rem/1.2 system-ui, sans-serif; color: var(--copper); font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.12rem; line-height: 1.25; }
+.description { font-size: .94rem; }
+.source { color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .5rem; }
+.control { display: inline-flex; gap: .3rem; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: .4rem; padding: .36rem .62rem; min-height: 2.2rem; background: var(--white); color: var(--green); text-decoration: none; font: inherit; font-size: .88rem; cursor: pointer; }
+.control:not(:disabled):hover { background: #e8eee1; }
+.control.view, .control[aria-pressed="true"], .control[aria-current="page"] { border-color: var(--green); background: #e7ede2; color: #233e2b; }
+.control:disabled { opacity: .44; cursor: default; }
+.catalogue { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+.catalogue li { border-bottom: 1px solid var(--line); padding: .8rem 0; }
+.catalogue h3, .catalogue p { margin: 0; }
+.catalogue p { color: var(--muted); font-size: .84rem; margin-top: .25rem; }
+dialog { width: min(1120px, calc(100vw - 1.5rem)); max-width: none; max-height: 94dvh; padding: 0; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: .75rem; overflow: auto; }
+dialog::backdrop { background: #201c17ba; }
+.viewer-head { padding: .8rem clamp(.8rem, 3vw, 1.25rem); }
+.viewer-title { display: flex; align-items: start; justify-content: space-between; gap: .7rem; }
+.viewer-title h2 { font-size: clamp(1.35rem, 3.4vw, 2.1rem); margin: .1rem 0; }
+.viewer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; margin-top: .65rem; }
+.pages, .zoom { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; }
+#scale { min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; font-size: .86rem; }
+.switch { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.1rem; cursor: pointer; font-size: .88rem; }
+.switch input { accent-color: var(--green); }
+.notes { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; margin-top: .5rem; }
+.notes button { text-align: left; }
+.marker-number { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.27rem; height: 1.27rem; border-radius: 50%; color: #fff; background: #774319; font-size: .76rem; font-weight: 720; line-height: 1; }
+.stage { position: relative; overflow: auto; height: clamp(230px, 60dvh, 705px); background: #ded8cb; border-block: 1px solid var(--line); }
+.paper { position: relative; margin-inline: auto; width: 100%; }
+.paper img { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.region { position: absolute; border: 2px solid #9a5c1f; background: #ffce5750; box-shadow: inset 0 0 0 1px #fff3; }
+.region.chosen { border-color: #754412; background: #ffca4860; z-index: 1; }
+.region .marker-number { position: absolute; left: 0; top: 0; transform: translate(-13%, -18%); }
+.viewer-foot { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; padding: .65rem clamp(.8rem, 3vw, 1.25rem); color: var(--muted); font-size: .85rem; }
+.error { margin: .6rem 1rem; }
+@media (max-width: 640px) {
+  .photos, .catalogue { grid-template-columns: 1fr; }
+  .collection { padding-bottom: 1.9rem; }
+  dialog { width: calc(100vw - .6rem); }
+  .stage { height: 55dvh; }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Навигация по альбому">
+    <a href="index.html">Семейный альбом</a>
+    <a href="index.html#tree-title">Древо</a>
+    <a href="artifacts.html" aria-current="page">Артефакты</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Артефакты</h1>
+    <p>Фотографии, метрические книги и документы семьи. Откройте скан и нажмите на подпись к отметке, чтобы приблизить нужную строку.</p>
+    <div class="sections">
+      <a class="control" href="#photos">Фотографии</a>
+      <a class="control" href="#metrics">Метрические книги</a>
+      <a class="control" href="#documents">Патент и выписки</a>
+      <a class="control" href="#publications">Публикации</a>
+      <a class="control" href="#archive-catalogue">Карточки архивов</a>
+    </div>
+  </div>
+  <section class="collection" id="photos">
+    <div class="section-head"><h2>Фотографии</h2></div>
+    <div class="grid photos"><article class="card" id="welders">
+  <a class="thumb" href="welders.jpg" data-open="welders" aria-label="Смотреть фото · Славянов и первые сварщики">
+    <img src="welders.jpg" width="1890" height="1402" loading="lazy" decoding="async" alt="Славянов и первые сварщики">
+  </a>
+  <div class="card-body">
+    <p class="date">1888</p>
+    <h3>Славянов и первые сварщики</h3>
+    <p class="description">На групповом снимке П. А. Аспидов подписан вторым слева среди сидящих. По подписи снимок датируется октябрём 1888 года.</p>
+    <p class="source"><a class="" href="https://commons.wikimedia.org/wiki/File:Nikolay_Slavyanov_among_first_welders_of_Perm_Cannon_Plants_in_October_1888.jpg">Wikimedia Commons. Групповой снимок, датируемый октябрём 1888 года</a></p>
+    <div class="actions"><a class="control view" href="welders.jpg" data-open="welders">Смотреть фото</a><a class="control" href="welders.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="plant">
+  <a class="thumb" href="plant.jpg" data-open="plant" aria-label="Смотреть фото · Пермские пушечные заводы">
+    <img src="plant.jpg" width="1020" height="664" loading="lazy" decoding="async" alt="Пермские пушечные заводы">
+  </a>
+  <div class="card-body">
+    <p class="date">Около 1900–1902</p>
+    <h3>Пермские пушечные заводы</h3>
+    <p class="description">Референс эпохи. Заводские корпуса на берегу Камы, около 1900–1902 годов. Снимок опубликован в книге В. С. Верхоланцева 1913 года.</p>
+    <p class="source"><a class="" href="https://commons.wikimedia.org/wiki/File:Motovilikha_Plant_(1900s).jpg">Фотография Пермских пушечных заводов, 1900–1902. Из книги В. С. Верхоланцева, 1913</a></p>
+    <div class="actions"><a class="control view" href="plant.jpg" data-open="plant">Смотреть фото</a><a class="control" href="plant.jpg">Оригинал</a></div>
+  </div>
+</article></div>
+  </section>
+  <section class="collection" id="metrics">
+    <div class="section-head"><h2>Метрические книги</h2><p>Свято-Троицкая церковь Мотовилихинского завода · 1808–1901</p></div>
+    <div class="grid"><article class="card" id="s116">
+  <a class="thumb" href="s116.jpg" data-open="s116" aria-label="Смотреть документ · Венчание Иосифа, приходской экземпляр">
+    <img src="s116.jpg" width="1748" height="2726" loading="lazy" decoding="async" alt="Венчание Иосифа, приходской экземпляр">
+  </a>
+  <div class="card-body">
+    <p class="date">1808</p>
+    <h3>Венчание Иосифа, приходской экземпляр</h3>
+    <p class="description">На листе за январь запись № 5 о венчании служителя Иосифа Аспидова.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/50470#197">ГАПК. Ф. 37. Оп. 1. Д. 5. Брак Иосифа, приходской экземпляр, 1808, № 5</a></p>
+    <div class="actions"><a class="control view" href="s116.jpg" data-open="s116">Смотреть документ</a><a class="control" href="s116.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s66">
+  <a class="thumb" href="s66.jpg" data-open="s66" aria-label="Смотреть документ · Венчание Иосифа Аспидова">
+    <img src="s66.jpg" width="1773" height="2645" loading="lazy" decoding="async" alt="Венчание Иосифа Аспидова">
+  </a>
+  <div class="card-body">
+    <p class="date">1808</p>
+    <h3>Венчание Иосифа Аспидова</h3>
+    <p class="description">Запись № 5. На развороте январь. Две карточки с разными месяцами ведут к одному и тому же изображению.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/72135">ГАПК. Ф. 37. Оп. 1. Д. 15. Венчание Иосифа Аспидова, 1808, № 5</a></p>
+    <div class="actions"><a class="control view" href="s66.jpg" data-open="s66">Смотреть документ</a><a class="control" href="s66.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s115">
+  <a class="thumb" href="s115.jpg" data-open="s115" aria-label="Смотреть документ · Рождение Илариона Осиповича">
+    <img src="s115.jpg" width="1715" height="2709" loading="lazy" decoding="async" alt="Рождение Илариона Осиповича">
+  </a>
+  <div class="card-body">
+    <p class="date">1809</p>
+    <h3>Рождение Илариона Осиповича</h3>
+    <p class="description">Запись № 83. Мастеровому Осипу Аспидову записан сын Иларион.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/50470#225">ГАПК. Ф. 37. Оп. 1. Д. 5. Рождение Илариона Осиповича, 1809, № 83</a></p>
+    <div class="actions"><a class="control view" href="s115.jpg" data-open="s115">Смотреть документ</a><a class="control" href="s115.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s41">
+  <a class="thumb" href="s41.jpg" data-open="s41" aria-label="Смотреть документ · Рождение Иоанна Андреевича">
+    <img src="s41.jpg" width="2237" height="1819" loading="lazy" decoding="async" alt="Рождение Иоанна Андреевича">
+  </a>
+  <div class="card-body">
+    <p class="date">1849</p>
+    <h3>Рождение Иоанна Андреевича</h3>
+    <p class="description">Запись № 10. Отец обозначен как мастеровой, мать Анна Меркурьева.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/276987">ГАПК. Ф. 37. Оп. 1. Д. 203. Рождение Иоанна Аспидова</a></p>
+    <div class="actions"><a class="control view" href="s41.jpg" data-open="s41">Смотреть документ</a><a class="control" href="s41.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s43">
+  <a class="thumb" href="s43.jpg" data-open="s43" aria-label="Смотреть документ · Брак Пелагии и Ивана Чечулина">
+    <img src="s43.jpg" width="2244" height="1830" loading="lazy" decoding="async" alt="Брак Пелагии и Ивана Чечулина">
+  </a>
+  <div class="card-body">
+    <p class="date">1870</p>
+    <h3>Брак Пелагии и Ивана Чечулина</h3>
+    <p class="description">Запись № 37. Пелагия названа дочерью отставного мастерового Андрея Иосифова Аспидова.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/783135">ГАПК. Ф. 37. Оп. 1. Д. 554. Брак Пелагии Аспидовой</a></p>
+    <div class="actions"><a class="control view" href="s43.jpg" data-open="s43">Смотреть документ</a><a class="control" href="s43.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s68">
+  <a class="thumb" href="s68.jpg" data-open="s68" aria-label="Смотреть документ · Брак Иоанна и Евлампии Запрягаевой">
+    <img src="s68.jpg" width="2224" height="1826" loading="lazy" decoding="async" alt="Брак Иоанна и Евлампии Запрягаевой">
+  </a>
+  <div class="card-body">
+    <p class="date">1871</p>
+    <h3>Брак Иоанна и Евлампии Запрягаевой</h3>
+    <p class="description">Запись № 7. Жениху 22, невесте 17. Запись называет отца Евлампии Фёдора Запрягаева.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/51048#183">ГАПК. Ф. 37. Оп. 1. Д. 556. Брак Иоанна и Евлампии Запрягаевой, 1871, № 7</a></p>
+    <div class="actions"><a class="control view" href="s68.jpg" data-open="s68">Смотреть документ</a><a class="control" href="s68.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s04">
+  <a class="thumb" href="s04.jpg" data-open="s04" aria-label="Смотреть документ · Рождение Петра Андреевича">
+    <img src="s04.jpg" width="2241" height="1802" loading="lazy" decoding="async" alt="Рождение Петра Андреевича">
+  </a>
+  <div class="card-body">
+    <p class="date">1871</p>
+    <h3>Рождение Петра Андреевича</h3>
+    <p class="description">Слева вторая строка, № 143. Пётр родился и был крещён 14 мая.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/959770">ГАПК. Ф. 37. Оп. 1. Д. 556. Рождение Петра, запись № 143 и указатель</a></p>
+    <div class="actions"><a class="control view" href="s04.jpg" data-open="s04">Смотреть документ</a><a class="control" href="s04.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s63">
+  <a class="thumb" href="s63.jpg" data-open="s63" aria-label="Смотреть документ · Рождение Александра Ивановича">
+    <img src="s63.jpg" width="3808" height="2928" loading="lazy" decoding="async" alt="Рождение Александра Ивановича">
+  </a>
+  <div class="card-body">
+    <p class="date">1876</p>
+    <h3>Рождение Александра Ивановича</h3>
+    <p class="description">Слева запись № 169. Рукописный год в заголовке исправляет ошибку в указателе.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/51057#71">ГАПК. Ф. 37. Оп. 1. Д. 565. Рождение Александра Ивановича, 1876, № 169</a></p>
+    <div class="actions"><a class="control view" href="s63.jpg" data-open="s63">Смотреть документ</a><a class="control" href="s63.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s65">
+  <a class="thumb" href="s65.jpg" data-open="s65" aria-label="Смотреть документ · Рождение младшего Николая Андреевича">
+    <img src="s65.jpg" width="3404" height="2738" loading="lazy" decoding="async" alt="Рождение младшего Николая Андреевича">
+  </a>
+  <div class="card-body">
+    <p class="date">1878</p>
+    <h3>Рождение младшего Николая Андреевича</h3>
+    <p class="description">Слева запись № 36 с именами Андрея Иосифовича и Анны Тимофеевны.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/51060#15">ГАПК. Ф. 37. Оп. 1. Д. 568. Рождение Николая, 1878, № 36</a></p>
+    <div class="actions"><a class="control view" href="s65.jpg" data-open="s65">Смотреть документ</a><a class="control" href="s65.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s64">
+  <a class="thumb" href="s64.jpg" data-open="s64" aria-label="Смотреть документ · Рождение Павлы Ивановны">
+    <img src="s64.jpg" width="3395" height="2740" loading="lazy" decoding="async" alt="Рождение Павлы Ивановны">
+  </a>
+  <div class="card-body">
+    <p class="date">1878</p>
+    <h3>Рождение Павлы Ивановны</h3>
+    <p class="description">Верхняя запись № 133. Сверено имя матери Евлампии Фёдоровны.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/funds/view/51060#62">ГАПК. Ф. 37. Оп. 1. Д. 568. Рождение Павлы, 1878, № 133</a></p>
+    <div class="actions"><a class="control view" href="s64.jpg" data-open="s64">Смотреть документ</a><a class="control" href="s64.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s08">
+  <a class="thumb" href="s08.jpg" data-open="s08" aria-label="Смотреть документ · Смерть Андрея Иосифовича">
+    <img src="s08.jpg" width="3350" height="2630" loading="lazy" decoding="async" alt="Смерть Андрея Иосифовича">
+  </a>
+  <div class="card-body">
+    <p class="date">1896</p>
+    <h3>Смерть Андрея Иосифовича</h3>
+    <p class="description">Запись № 157. Отставной мастеровой Мотовилихинского завода, 82 года.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/331757">ГАПК. Ф. 37. Оп. 6. Д. 176. Смерть Андрея. Карточка указателя</a></p>
+    <div class="actions"><a class="control view" href="s08.jpg" data-open="s08">Смотреть документ</a><a class="control" href="s08.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s05">
+  <a class="thumb" href="s05.jpg" data-open="s05" aria-label="Смотреть документ · Брак Петра и Марии Вицевой">
+    <img src="s05.jpg" width="3217" height="2622" loading="lazy" decoding="async" alt="Брак Петра и Марии Вицевой">
+  </a>
+  <div class="card-body">
+    <p class="date">1897</p>
+    <h3>Брак Петра и Марии Вицевой</h3>
+    <p class="description">Запись № 23. Жениху 26, невесте 20. Иван Моисеев Чечулин первым записан среди поручителей жениха.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/with/365978">ГАПК. Ф. 37. Оп. 6. Д. 177. Брак Петра и Марии, запись № 23</a></p>
+    <div class="actions"><a class="control view" href="s05.jpg" data-open="s05">Смотреть документ</a><a class="control" href="s05.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s06">
+  <a class="thumb" href="s06.jpg" data-open="s06" aria-label="Смотреть документ · Рождение Александра Петровича">
+    <img src="s06.jpg" width="3270" height="2570" loading="lazy" decoding="async" alt="Рождение Александра Петровича">
+  </a>
+  <div class="card-body">
+    <p class="date">1897</p>
+    <h3>Рождение Александра Петровича</h3>
+    <p class="description">Метрическая книга Свято-Троицкой церкви, ГАПК. Ф. 37. Оп. 6. Д. 177.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/366141">ГАПК. Ф. 37. Оп. 6. Д. 177. Рождение Александра. Карточка указателя</a></p>
+    <div class="actions"><a class="control view" href="s06.jpg" data-open="s06">Смотреть документ</a><a class="control" href="s06.jpg">Оригинал</a></div>
+  </div>
+</article>
+<article class="card" id="s07">
+  <a class="thumb" href="s07.jpg" data-open="s07" aria-label="Смотреть документ · Рождение Нины Петровны">
+    <img src="s07.jpg" width="3288" height="2571" loading="lazy" decoding="async" alt="Рождение Нины Петровны">
+  </a>
+  <div class="card-body">
+    <p class="date">1901</p>
+    <h3>Рождение Нины Петровны</h3>
+    <p class="description">В подлиннике две даты. Родилась 13 января, крещена 14 января.</p>
+    <p class="source"><a class="" href="https://pokolenia.permkrai.ru/records/view/362037">ГАПК. Ф. 37. Оп. 6. Д. 181. Рождение Нины. Карточка указателя</a></p>
+    <div class="actions"><a class="control view" href="s07.jpg" data-open="s07">Смотреть документ</a><a class="control" href="s07.jpg">Оригинал</a></div>
+  </div>
+</article></div>
+  </section>
+  <section class="collection" id="documents">
+    <div class="section-head"><h2>Патент и выписки</h2><p>Есаяны · Пермь и Краснодар</p></div>
+    <div class="grid"><article class="card" id="patent">
+  <a class="thumb" href="patent.pdf#page=1" data-open="patent" aria-label="Смотреть документ · Патент RU 2129156 C1">
+    <img src="patent-1.png" width="1131" height="1600" loading="lazy" decoding="async" alt="Патент RU 2129156 C1">
+  </a>
+  <div class="card-body">
+    <p class="date">1999</p>
+    <h3>Патент RU 2129156 C1</h3>
+    <p class="description">На титульном листе указаны Б. А. Есаян среди авторов, фирма «Атлант» и краснодарский адрес для переписки.</p>
+    <p class="source"><a class="" href="https://patentimages.storage.googleapis.com/ae/e6/3f/c1e43f35d56a29/RU2129156C1.pdf#page=1">Роспатент. RU 2129156 C1, титульный лист, поля 71, 72 и 98, 20.04.1999</a></p>
+    <div class="actions"><a class="control view" href="patent.pdf#page=1" data-open="patent">Смотреть документ</a><a class="control" href="patent.pdf">PDF целиком</a></div>
+  </div>
+</article>
+<article class="card" id="atlant">
+  <a class="thumb" href="atlant.pdf#page=2" data-open="atlant" aria-label="Смотреть документ · Выписка по фирме «Атлант»">
+    <img src="atlant-2.png" width="1131" height="1600" loading="lazy" decoding="async" alt="Выписка по фирме «Атлант»">
+  </a>
+  <div class="card-body">
+    <p class="date">Регистрация в 1991</p>
+    <h3>Выписка по фирме «Атлант»</h3>
+    <p class="description">ФНС называет Бориса генеральным директором, Людмилу и Ирину — учредителями.</p>
+    <p class="source"><a class="" href="https://egrul.nalog.ru/index.html?inn=5902104247">ФНС. Выписка ЕГРЮЛ по ПКФ «Атлант», ОГРН 1025900535891, с. 2–3</a></p>
+    <div class="actions"><a class="control view" href="atlant.pdf#page=2" data-open="atlant">Смотреть документ</a><a class="control" href="atlant.pdf">PDF целиком</a></div>
+  </div>
+</article>
+<article class="card" id="alternativa">
+  <a class="thumb" href="alternativa.pdf#page=2" data-open="alternativa" aria-label="Смотреть документ · Выписка по ПК «Альтернатива»">
+    <img src="alternativa-2.png" width="1131" height="1600" loading="lazy" decoding="async" alt="Выписка по ПК «Альтернатива»">
+  </a>
+  <div class="card-body">
+    <p class="date">Регистрация в 1990</p>
+    <h3>Выписка по ПК «Альтернатива»</h3>
+    <p class="description">Борис указан председателем. Среди учредителей названы Борис, Людмила, Гарегин и Ирина.</p>
+    <p class="source"><a class="" href="https://egrul.nalog.ru/index.html?inn=5902602179">ФНС. Выписка ЕГРЮЛ по ПК «Альтернатива», ОГРН 1025900535935, с. 2–4</a></p>
+    <div class="actions"><a class="control view" href="alternativa.pdf#page=2" data-open="alternativa">Смотреть документ</a><a class="control" href="alternativa.pdf">PDF целиком</a></div>
+  </div>
+</article>
+<article class="card" id="yusma">
+  <a class="thumb" href="yusma.pdf#page=2" data-open="yusma" aria-label="Смотреть документ · Выписка по товариществу «ЮСМА»">
+    <img src="yusma-2.png" width="1131" height="1600" loading="lazy" decoding="async" alt="Выписка по товариществу «ЮСМА»">
+  </a>
+  <div class="card-body">
+    <p class="date">Регистрация в 1991</p>
+    <h3>Выписка по товариществу «ЮСМА»</h3>
+    <p class="description">Выписка называет Бориса председателем товарищества в Юго-Камском. Первая регистрация относится к 1991 году.</p>
+    <p class="source"><a class="" href="https://egrul.nalog.ru/index.html?inn=5948016040">ФНС. Выписка ЕГРЮЛ по СТ «ЮСМА», ОГРН 1075948000974, с. 1–2</a></p>
+    <div class="actions"><a class="control view" href="yusma.pdf#page=2" data-open="yusma">Смотреть документ</a><a class="control" href="yusma.pdf">PDF целиком</a></div>
+  </div>
+</article>
+<article class="card" id="garegin">
+  <a class="thumb" href="garegin.pdf#page=1" data-open="garegin" aria-label="Смотреть документ · Историческая выписка ЕГРИП о Гарике">
+    <img src="garegin-1.png" width="1131" height="1600" loading="lazy" decoding="async" alt="Историческая выписка ЕГРИП о Гарике">
+  </a>
+  <div class="card-body">
+    <p class="date">1994–2005</p>
+    <h3>Историческая выписка ЕГРИП о Гарике</h3>
+    <p class="description">В выписке указаны первоначальная регистрация в 1994 году и её прекращение в 2005 году.</p>
+    <p class="source"><a class="" href="https://egrul.nalog.ru/">ФНС. Историческая выписка ЕГРИП о Гарегине Борисовиче Есаяне, с. 1–2</a></p>
+    <div class="actions"><a class="control view" href="garegin.pdf#page=1" data-open="garegin">Смотреть документ</a><a class="control" href="garegin.pdf">PDF целиком</a></div>
+  </div>
+</article></div>
+  </section>
+  <section class="collection" id="archive-catalogue">
+    <div class="section-head"><h2>Карточки архивов</h2><p>Архивные описания. Снимки и листы дел пока не получены.</p></div>
+    <ul class="catalogue"><li><h3><a class="" href="https://archives.permkrai.ru/photocat/view/71845">Портрет Петра Аспидова, 1891</a></h3><p>ГАПК. Ф. Р-952. Оп. 1. Д. 914. Портрет П. А. Аспидова, 1891, копия</p></li><li><h3><a class="" href="https://archives.permkrai.ru/photocat/view/71850">Групповая фотография встречи, 1948</a></h3><p>ГАПК. Ф. Р-952. Оп. 1. Д. 919. Встреча ветеранов со Славяновыми, 1948</p></li><li><h3><a class="" href="https://archives.permkrai.ru/photocat/view/71458">Пётр Аспидов и Александр Славянов, 1948</a></h3><p>ГАПК. Ф. Р-952. Оп. 1. Д. 89. Пётр Аспидов и Александр Славянов, 1948</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive1/unit/714422">Пенсионное дело Петра Аспидова</a></h3><p>ГАПК. Ф. Р-1137. Оп. 2. Д. 27. Личное пенсионное дело Петра Андреевича Аспидова, 1949–1957</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive1/unit/711111">Личное дело на имя Валерия Ломаева · «Велта»</a></h3><p>ГАПК. Ф. Р-1134. Оп. 27. Д. 270. Личное дело Валерия Александровича Ломаева, фонд «Велта»</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive2/unit/709742">Дело на имя Валерия Ломаева · 1969</a></h3><p>ПермГАСПИ. Ф. 231. Оп. 48. Д. 509. Валерий Александрович Ломаев, 1969</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive2/unit/658487">Дело на имя Татьяны Ломаевой · 1975</a></h3><p>ПермГАСПИ. Ф. 620. Оп. 50. Д. 107. Татьяна Павловна Ломаева, 1975</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive2/unit/662055">Дело на имя Татьяны Ломаевой · 1987–1988</a></h3><p>ПермГАСПИ. Ф. 620. Оп. 76. Д. 246. Татьяна Павловна Ломаева, 1987–1988</p></li><li><h3><a class="" href="https://archives.permkrai.ru/archive2/unit/661329">Дело на имя Татьяны Мерзляковой · 1987</a></h3><p>ПермГАСПИ. Ф. 620. Оп. 72. Д. 44. Татьяна Павловна Мерзлякова, 1987</p></li><li><h3><a class="" href="https://kubanarchives.ru/archives/gorkras/inventories/646382312">Кадровая опись пивзавода «Краснодарский»</a></h3><p>Краснодарский городской архив. Ф. Р-1970-Л. Оп. 1-Л. Дела по личному составу, 1943–2007</p></li></ul>
+  </section>
+  <section class="collection" id="publications">
+    <div class="section-head"><h2>Публикации</h2></div>
+    <ul class="catalogue"><li><h3><a class="" href="https://uralstalker.com/pdf/1964/6403.pdf#page=34">«Золотая книга» завода</a></h3><p>Очерк 1964 года об Андрее и Петре Аспидовых. Страница 32 журнала «Уральский следопыт».</p></li><li><h3><a class="" href="https://www.photovisa.ru/download.htm?id=11#page=27">Краснодар на архивных фотографиях</a></h3><p>Каталог выставки со снимками Бориса Вдовенко 1970-х годов.</p></li><li><h3><a class="" href="https://www.kubanbeer.com/h_fakel2.htm">История завода «Краснодарский»</a></h3><p>Иллюстрированная хроника пивзавода, который проверяем как возможное место работы Людмилы.</p></li></ul>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-name">
+  <div class="viewer-head">
+    <div class="viewer-title"><h2 id="viewer-name"></h2><form method="dialog"><button class="control" autofocus>Закрыть</button></form></div>
+    <div class="viewer-toolbar">
+      <div id="pages" class="pages" role="group" aria-label="Страницы документа"></div>
+      <div class="zoom" role="group" aria-label="Масштаб">
+        <button type="button" class="control" id="zoom-out" aria-label="Уменьшить">−</button>
+        <output id="scale" aria-live="polite">100%</output>
+        <button type="button" class="control" id="zoom-in" aria-label="Увеличить">+</button>
+        <button type="button" class="control" id="fit">По ширине</button>
+      </div>
+      <label id="marks-label" class="switch"><input type="checkbox" id="marks" checked> Отметки</label>
+    </div>
+    <div id="notes" class="notes" role="group" aria-label="Важные места на странице"></div>
+  </div>
+  <div class="stage" id="stage" tabindex="0" role="region" aria-label="Изображение и отметки">
+    <div id="paper" class="paper">
+      <img id="image" alt="">
+      <div id="overlay" class="overlay" aria-hidden="true"></div>
+    </div>
+    <p id="image-error" class="error" hidden>Не удалось открыть изображение. Оригинал доступен по ссылке под просмотрщиком.</p>
+  </div>
+  <div class="viewer-foot"><a id="original">Открыть оригинал</a><a id="source"></a></div>
+</dialog>
+<script id="artifact-data" type="application/json">{"welders": {"id": "welders", "title": "Славянов и первые сварщики", "detail": "На групповом снимке П. А. Аспидов подписан вторым слева среди сидящих. По подписи снимок датируется октябрём 1888 года.", "source": {"id": "S02", "origin": "photo1888", "locator": "Wikimedia Commons. Групповой снимок, датируемый октябрём 1888 года", "url": "https://commons.wikimedia.org/wiki/File:Nikolay_Slavyanov_among_first_welders_of_Perm_Cannon_Plants_in_October_1888.jpg"}, "original": "welders.jpg", "pages": [{"src": "welders.jpg", "width": 1890, "height": 1402, "marks": [{"label": "П. А. Аспидов по подписи к снимку", "rect": [25.4, 21.4, 7.67, 14.34]}, {"label": "Николай Гаврилович Славянов", "rect": [48.41, 18.47, 7.83, 15.41]}], "number": null}], "date": "1888"}, "plant": {"id": "plant", "title": "Пермские пушечные заводы", "detail": "Референс эпохи. Заводские корпуса на берегу Камы, около 1900–1902 годов. Снимок опубликован в книге В. С. Верхоланцева 1913 года.", "source": {"id": "S67", "origin": "plant-photograph", "locator": "Фотография Пермских пушечных заводов, 1900–1902. Из книги В. С. Верхоланцева, 1913", "url": "https://commons.wikimedia.org/wiki/File:Motovilikha_Plant_(1900s).jpg"}, "original": "plant.jpg", "pages": [{"src": "plant.jpg", "width": 1020, "height": 664, "marks": [], "number": null}], "date": "Около 1900–1902"}, "s116": {"id": "s116", "title": "Венчание Иосифа, приходской экземпляр", "detail": "На листе за январь запись № 5 о венчании служителя Иосифа Аспидова.", "source": {"id": "S116", "origin": "metrika-iosif-1808", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 5. Брак Иосифа, приходской экземпляр, 1808, № 5", "url": "https://pokolenia.permkrai.ru/funds/view/50470#197"}, "original": "s116.jpg", "pages": [{"src": "s116.jpg", "width": 1748, "height": 2726, "marks": [{"label": "Запись № 5 о венчании Иосифа и Меланьи", "rect": [3.47, 39.89, 84.58, 5.78]}], "number": null}], "date": "1808"}, "s66": {"id": "s66", "title": "Венчание Иосифа Аспидова", "detail": "Запись № 5. На развороте январь. Две карточки с разными месяцами ведут к одному и тому же изображению.", "source": {"id": "S66", "origin": "metrika-iosif-1808", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 15. Венчание Иосифа Аспидова, 1808, № 5", "url": "https://pokolenia.permkrai.ru/records/view/72135"}, "original": "s66.jpg", "pages": [{"src": "s66.jpg", "width": 1773, "height": 2645, "marks": [{"label": "Запись № 5. Иосиф Аспидов и Меланья", "rect": [4.31, 34.22, 87.23, 4.78]}], "number": null}], "date": "1808"}, "s115": {"id": "s115", "title": "Рождение Илариона Осиповича", "detail": "Запись № 83. Мастеровому Осипу Аспидову записан сын Иларион.", "source": {"id": "S115", "origin": "metrika-984008", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 5. Рождение Илариона Осиповича, 1809, № 83", "url": "https://pokolenia.permkrai.ru/funds/view/50470#225"}, "original": "s115.jpg", "pages": [{"src": "s115.jpg", "width": 1715, "height": 2709, "marks": [{"label": "Запись № 83. У Осипа Аспидова родился Иларион", "rect": [3.16, 63.67, 47.19, 5.89]}], "number": null}], "date": "1809"}, "s41": {"id": "s41", "title": "Рождение Иоанна Андреевича", "detail": "Запись № 10. Отец обозначен как мастеровой, мать Анна Меркурьева.", "source": {"id": "S41", "origin": "metrika-ioann-1849", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 203. Рождение Иоанна Аспидова", "url": "https://pokolenia.permkrai.ru/records/view/276987"}, "original": "s41.jpg", "pages": [{"src": "s41.jpg", "width": 2237, "height": 1819, "marks": [{"label": "Запись № 10. Иоанн и имена его родителей", "rect": [0.4, 10.7, 41.9, 7.01]}], "number": null}], "date": "1849"}, "s43": {"id": "s43", "title": "Брак Пелагии и Ивана Чечулина", "detail": "Запись № 37. Пелагия названа дочерью отставного мастерового Андрея Иосифова Аспидова.", "source": {"id": "S43", "origin": "metrika-783135", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 554. Брак Пелагии Аспидовой", "url": "https://pokolenia.permkrai.ru/records/view/783135"}, "original": "s43.jpg", "pages": [{"src": "s43.jpg", "width": 2244, "height": 1830, "marks": [{"label": "Запись № 37. Иван Чечулин, Пелагия и её отец Андрей Аспидов", "rect": [2.7, 44.36, 44.6, 14.95]}], "number": null}], "date": "1870"}, "s68": {"id": "s68", "title": "Брак Иоанна и Евлампии Запрягаевой", "detail": "Запись № 7. Жениху 22, невесте 17. Запись называет отца Евлампии Фёдора Запрягаева.", "source": {"id": "S68", "origin": "metrika-ioann-wedding", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 556. Брак Иоанна и Евлампии Запрягаевой, 1871, № 7", "url": "https://pokolenia.permkrai.ru/funds/view/51048#183"}, "original": "s68.jpg", "pages": [{"src": "s68.jpg", "width": 2224, "height": 1826, "marks": [{"label": "Запись № 7. Иоанн и Евлампия, дочь Фёдора Запрягаева", "rect": [2.4, 58.22, 45.4, 10.96]}], "number": null}], "date": "1871"}, "s04": {"id": "s04", "title": "Рождение Петра Андреевича", "detail": "Слева вторая строка, № 143. Пётр родился и был крещён 14 мая.", "source": {"id": "S04", "origin": "birthPeter", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 556. Рождение Петра, запись № 143 и указатель", "url": "https://pokolenia.permkrai.ru/records/view/959770"}, "original": "s04.jpg", "pages": [{"src": "s04.jpg", "width": 2241, "height": 1802, "marks": [{"label": "Рождение Петра 14 мая и имена его родителей", "rect": [1.9, 39.18, 31.2, 11.19]}], "number": null}], "date": "1871"}, "s63": {"id": "s63", "title": "Рождение Александра Ивановича", "detail": "Слева запись № 169. Рукописный год в заголовке исправляет ошибку в указателе.", "source": {"id": "S63", "origin": "metrika-144189", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 565. Рождение Александра Ивановича, 1876, № 169", "url": "https://pokolenia.permkrai.ru/funds/view/51057#71"}, "original": "s63.jpg", "pages": [{"src": "s63.jpg", "width": 3808, "height": 2928, "marks": [{"label": "Рукописный год в заголовке · 1876", "rect": [31.6, 6.37, 5.4, 3.64]}, {"label": "Запись № 169. Александр и его родители", "rect": [3.2, 30.56, 28.3, 11.57]}], "number": null}], "date": "1876"}, "s65": {"id": "s65", "title": "Рождение младшего Николая Андреевича", "detail": "Слева запись № 36 с именами Андрея Иосифовича и Анны Тимофеевны.", "source": {"id": "S65", "origin": "metrika-142717", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 568. Рождение Николая, 1878, № 36", "url": "https://pokolenia.permkrai.ru/funds/view/51060#15"}, "original": "s65.jpg", "pages": [{"src": "s65.jpg", "width": 3404, "height": 2738, "marks": [{"label": "Запись № 36. Николай, Андрей и Анна", "rect": [3.1, 50.62, 29.2, 11.07]}], "number": null}], "date": "1878"}, "s64": {"id": "s64", "title": "Рождение Павлы Ивановны", "detail": "Верхняя запись № 133. Сверено имя матери Евлампии Фёдоровны.", "source": {"id": "S64", "origin": "metrika-142496", "locator": "ГАПК. Ф. 37. Оп. 1. Д. 568. Рождение Павлы, 1878, № 133", "url": "https://pokolenia.permkrai.ru/funds/view/51060#62"}, "original": "s64.jpg", "pages": [{"src": "s64.jpg", "width": 3395, "height": 2740, "marks": [{"label": "Запись № 133. Павла и её мать Евлампия Фёдоровна", "rect": [3.4, 17.1, 29.7, 9.67]}], "number": null}], "date": "1878"}, "s08": {"id": "s08", "title": "Смерть Андрея Иосифовича", "detail": "Запись № 157. Отставной мастеровой Мотовилихинского завода, 82 года.", "source": {"id": "S08", "origin": "deathAndrey", "locator": "ГАПК. Ф. 37. Оп. 6. Д. 176. Смерть Андрея. Карточка указателя", "url": "https://pokolenia.permkrai.ru/records/view/331757"}, "original": "s08.jpg", "pages": [{"src": "s08.jpg", "width": 3350, "height": 2630, "marks": [{"label": "Запись № 157. Андрей Аспидов, 82 года", "rect": [4.3, 37.71, 43.3, 8.28]}], "number": null}], "date": "1896"}, "s05": {"id": "s05", "title": "Брак Петра и Марии Вицевой", "detail": "Запись № 23. Жениху 26, невесте 20. Иван Моисеев Чечулин первым записан среди поручителей жениха.", "source": {"id": "S05", "origin": "marriagePeter", "locator": "ГАПК. Ф. 37. Оп. 6. Д. 177. Брак Петра и Марии, запись № 23", "url": "https://pokolenia.permkrai.ru/records/with/365978"}, "original": "s05.jpg", "pages": [{"src": "s05.jpg", "width": 3217, "height": 2622, "marks": [{"label": "Запись № 23. Пётр Аспидов и Мария Вицева", "rect": [3.5, 24.29, 46.4, 13.87]}, {"label": "Иван Моисеев Чечулин среди поручителей жениха", "rect": [59.8, 22.82, 23.4, 6.75]}], "number": null}], "date": "1897"}, "s06": {"id": "s06", "title": "Рождение Александра Петровича", "detail": "Метрическая книга Свято-Троицкой церкви, ГАПК. Ф. 37. Оп. 6. Д. 177.", "source": {"id": "S06", "origin": "birthAlexander", "locator": "ГАПК. Ф. 37. Оп. 6. Д. 177. Рождение Александра. Карточка указателя", "url": "https://pokolenia.permkrai.ru/records/view/366141"}, "original": "s06.jpg", "pages": [{"src": "s06.jpg", "width": 3270, "height": 2570, "marks": [{"label": "Запись № 444. Александр и его родители Пётр и Мария", "rect": [2.7, 54.58, 46.8, 12.47]}], "number": null}], "date": "1897"}, "s07": {"id": "s07", "title": "Рождение Нины Петровны", "detail": "В подлиннике две даты. Родилась 13 января, крещена 14 января.", "source": {"id": "S07", "origin": "birthNina", "locator": "ГАПК. Ф. 37. Оп. 6. Д. 181. Рождение Нины. Карточка указателя", "url": "https://pokolenia.permkrai.ru/records/view/362037"}, "original": "s07.jpg", "pages": [{"src": "s07.jpg", "width": 3288, "height": 2571, "marks": [{"label": "Нина. 13 января — рождение, 14 января — крещение", "rect": [1.8, 54.35, 47.3, 11.89]}], "number": null}], "date": "1901"}, "patent": {"id": "patent", "title": "Патент RU 2129156 C1", "detail": "На титульном листе указаны Б. А. Есаян среди авторов, фирма «Атлант» и краснодарский адрес для переписки.", "source": {"id": "S31", "origin": "patent-2129156", "locator": "Роспатент. RU 2129156 C1, титульный лист, поля 71, 72 и 98, 20.04.1999", "url": "https://patentimages.storage.googleapis.com/ae/e6/3f/c1e43f35d56a29/RU2129156C1.pdf#page=1"}, "original": "patent.pdf", "pages": [{"src": "patent-1.png", "width": 1131, "height": 1600, "marks": [{"label": "Фирма «Атлант» указана как заявитель", "rect": [51.31, 26.88, 32.53, 3.97]}, {"label": "Б. А. Есаян среди изобретателей", "rect": [51.31, 31.4, 30.11, 3.83]}, {"label": "Патентный сектор в Краснодаре", "rect": [11.81, 38.1, 34.08, 3.97]}], "number": 1}], "date": "1999"}, "atlant": {"id": "atlant", "title": "Выписка по фирме «Атлант»", "detail": "ФНС называет Бориса генеральным директором, Людмилу и Ирину — учредителями.", "source": {"id": "S29", "origin": "nalog-atlant", "locator": "ФНС. Выписка ЕГРЮЛ по ПКФ «Атлант», ОГРН 1025900535891, с. 2–3", "url": "https://egrul.nalog.ru/index.html?inn=5902104247"}, "original": "atlant.pdf", "pages": [{"src": "atlant-2.png", "width": 1131, "height": 1600, "marks": [{"label": "Борис Азатович Есаян", "rect": [53.95, 65.32, 12.27, 4.99]}, {"label": "Должность генерального директора", "rect": [11.76, 77.2, 68.91, 2.26]}], "number": 2}, {"src": "atlant-3.png", "width": 1131, "height": 1600, "marks": [{"label": "Людмила Васильевна в разделе об учредителях", "rect": [53.78, 33.25, 15.13, 4.99]}, {"label": "Ирина Борисовна в том же разделе", "rect": [53.78, 59.5, 11.76, 4.99]}], "number": 3}], "date": "Регистрация в 1991"}, "alternativa": {"id": "alternativa", "title": "Выписка по ПК «Альтернатива»", "detail": "Борис указан председателем. Среди учредителей названы Борис, Людмила, Гарегин и Ирина.", "source": {"id": "S30", "origin": "nalog-alternativa", "locator": "ФНС. Выписка ЕГРЮЛ по ПК «Альтернатива», ОГРН 1025900535935, с. 2–4", "url": "https://egrul.nalog.ru/index.html?inn=5902602179"}, "original": "alternativa.pdf", "pages": [{"src": "alternativa-2.png", "width": 1131, "height": 1600, "marks": [{"label": "Борис Азатович Есаян", "rect": [53.95, 79.22, 12.27, 4.99]}, {"label": "Должность председателя", "rect": [11.76, 91.09, 58.82, 2.38]}], "number": 2}, {"src": "alternativa-3.png", "width": 1131, "height": 1600, "marks": [{"label": "Людмила Васильевна среди учредителей", "rect": [53.78, 29.33, 15.13, 5.11]}, {"label": "Борис Азатович среди учредителей", "rect": [53.78, 82.07, 12.44, 4.99]}], "number": 3}, {"src": "alternativa-4.png", "width": 1131, "height": 1600, "marks": [{"label": "Гарегин Борисович среди учредителей", "rect": [53.78, 14.01, 13.61, 5.11]}, {"label": "Ирина Борисовна среди учредителей", "rect": [53.78, 40.26, 11.76, 5.23]}], "number": 4}], "date": "Регистрация в 1990"}, "yusma": {"id": "yusma", "title": "Выписка по товариществу «ЮСМА»", "detail": "Выписка называет Бориса председателем товарищества в Юго-Камском. Первая регистрация относится к 1991 году.", "source": {"id": "S95", "origin": "nalog-yusma", "locator": "ФНС. Выписка ЕГРЮЛ по СТ «ЮСМА», ОГРН 1075948000974, с. 1–2", "url": "https://egrul.nalog.ru/index.html?inn=5948016040"}, "original": "yusma.pdf", "pages": [{"src": "yusma-2.png", "width": 1131, "height": 1600, "marks": [{"label": "Борис Азатович Есаян", "rect": [53.95, 65.32, 12.27, 4.99]}, {"label": "Должность председателя", "rect": [11.76, 77.2, 58.82, 2.26]}], "number": 2}], "date": "Регистрация в 1991"}, "garegin": {"id": "garegin", "title": "Историческая выписка ЕГРИП о Гарике", "detail": "В выписке указаны первоначальная регистрация в 1994 году и её прекращение в 2005 году.", "source": {"id": "S117", "origin": "nalog-garegin", "locator": "ФНС. Историческая выписка ЕГРИП о Гарегине Борисовиче Есаяне, с. 1–2", "url": "https://egrul.nalog.ru/"}, "original": "garegin.pdf", "pages": [{"src": "garegin-1.png", "width": 1131, "height": 1600, "marks": [{"label": "Гарегин Борисович Есаян", "rect": [35.8, 20.9, 30.76, 2.49]}, {"label": "Дата регистрации · 7 апреля 1994 года", "rect": [53.78, 72.92, 10.59, 2.26]}], "number": 1}, {"src": "garegin-2.png", "width": 1131, "height": 1600, "marks": [{"label": "Дата прекращения · 1 января 2005 года", "rect": [53.78, 27.91, 10.59, 2.38]}], "number": 2}], "date": "1994–2005"}}</script>
+<script>
+const data = JSON.parse(document.getElementById('artifact-data').textContent);
+const viewer = document.getElementById('viewer');
+const stage = document.getElementById('stage');
+const paper = document.getElementById('paper');
+const image = document.getElementById('image');
+const error = document.getElementById('image-error');
+const overlay = document.getElementById('overlay');
+const markSwitch = document.getElementById('marks');
+const tabs = document.getElementById('pages');
+const notes = document.getElementById('notes');
+const original = document.getElementById('original');
+const source = document.getElementById('source');
+const smaller = document.getElementById('zoom-out');
+const larger = document.getElementById('zoom-in');
+const scale = document.getElementById('scale');
+let current;
+let zoom = 100;
+
+function setZoom(value) {
+  zoom = Math.min(350, Math.max(100, value));
+  paper.style.width = zoom + '%';
+  scale.value = zoom + '%';
+  smaller.disabled = zoom === 100;
+  larger.disabled = zoom === 350;
+}
+
+function numberLabel(number) {
+  const marker = document.createElement('span');
+  marker.className = 'marker-number';
+  marker.textContent = number;
+  marker.setAttribute('aria-hidden', 'true');
+  return marker;
+}
+
+function setMarkVisibility() {
+  overlay.hidden = !markSwitch.checked;
+}
+
+function focusMark(rect, index) {
+  const [left, top, width, height] = rect;
+  markSwitch.checked = true;
+  setMarkVisibility();
+  setZoom(Math.max(zoom, stage.clientWidth < 620 ? 245 : 150));
+  [...overlay.children].forEach((shape, i) => shape.classList.toggle('chosen', i === index));
+  [...notes.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  stage.scrollTo({
+    left: Math.max(0, paper.offsetLeft + paper.offsetWidth * (left + width / 2) / 100 - stage.clientWidth / 2),
+    top: Math.max(0, paper.offsetTop + paper.offsetHeight * (top + height / 2) / 100 - stage.clientHeight / 2),
+    behavior: 'auto'
+  });
+}
+
+function showPage(index) {
+  const item = current.pages[index];
+  [...tabs.children].forEach((button, i) => {
+    if (i === index) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  setZoom(100);
+  stage.scrollTo(0, 0);
+  error.hidden = true;
+  paper.hidden = false;
+  image.width = item.width;
+  image.height = item.height;
+  image.alt = current.title + (item.number ? ' · страница ' + item.number : '');
+  image.src = item.src;
+  original.href = current.original + (item.number ? '#page=' + item.number : '');
+  original.textContent = item.number ? 'Оригинал PDF · с. ' + item.number : 'Открыть оригинал';
+  overlay.replaceChildren();
+  notes.replaceChildren();
+  notes.hidden = item.marks.length === 0;
+  document.getElementById('marks-label').hidden = notes.hidden;
+  item.marks.forEach(({label, rect}, i) => {
+    const shape = document.createElement('span');
+    shape.className = 'region';
+    ['left', 'top', 'width', 'height'].forEach((key, j) => { shape.style[key] = rect[j] + '%'; });
+    shape.append(numberLabel(i + 1));
+    overlay.append(shape);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'control';
+    button.setAttribute('aria-pressed', 'false');
+    button.append(numberLabel(i + 1), document.createTextNode(label));
+    button.addEventListener('click', () => focusMark(rect, i));
+    notes.append(button);
+  });
+  setMarkVisibility();
+}
+
+function openArtifact(id) {
+  current = data[id];
+  document.getElementById('viewer-name').textContent = current.title;
+  source.href = current.source.url;
+  source.textContent = current.source.locator;
+  tabs.replaceChildren();
+  tabs.hidden = current.pages.length < 2;
+  if (!tabs.hidden) {
+    current.pages.forEach(({number}, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'control';
+      button.textContent = 'С. ' + number;
+      button.setAttribute('aria-label', 'Страница ' + number);
+      button.addEventListener('click', () => showPage(index));
+      tabs.append(button);
+    });
+  }
+  markSwitch.checked = true;
+  viewer.showModal();
+  showPage(0);
+}
+
+document.addEventListener('click', event => {
+  const opener = event.target.closest('[data-open]');
+  if (!opener || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+  event.preventDefault();
+  openArtifact(opener.dataset.open);
+});
+image.addEventListener('error', () => {
+  paper.hidden = true;
+  error.hidden = false;
+});
+markSwitch.addEventListener('change', setMarkVisibility);
+smaller.addEventListener('click', () => setZoom(zoom - 25));
+larger.addEventListener('click', () => setZoom(zoom + 25));
+document.getElementById('fit').addEventListener('click', () => {
+  setZoom(100);
+  stage.scrollTo(0, 0);
+  [...overlay.children].forEach(shape => shape.classList.remove('chosen'));
+  [...notes.children].forEach(button => button.setAttribute('aria-pressed', 'false'));
+});
+</script>
+</body>
+</html>
